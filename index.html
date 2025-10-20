@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Precilla Sari-Sari Store — Digital Management Demo</title>
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: "#0f172a",      /* dark indigo-ish */
+            accent: "#FCD34D",       /* amber */
+            card: "#ffffff"
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body { font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; background: #FFFBEB; }
+    .card { background: white; border-radius: 12px; box-shadow: 0 6px 18px rgba(15,23,42,0.06); padding: 18px; }
+    .muted { color: #475569; }
+    .chip { background:#eef2ff; color:#3730a3; padding:6px 10px; border-radius:999px; font-weight:600; font-size:13px; display:inline-block; }
+    /* small helpers */
+    .small { font-size:13px; color:#475569; }
+    .btn { padding: 8px 12px; border-radius:10px; font-weight:600; }
+  </style>
+</head>
+<body>
+
+  <header class="bg-accent/80">
+    <div class="max-w-6xl mx-auto flex items-center justify-between gap-6 p-4">
+      <div class="flex items-center gap-4">
+        <img src="assets/precilla-logo.png" onerror="this.style.display='none'" alt="Precilla Logo" class="w-14 h-14 rounded-full shadow"/>
+        <div>
+          <h1 class="text-primary font-bold text-xl">Precilla Sari-Sari Store</h1>
+          <div class="small muted">Sitio Nangka Ville, Barangay Quiot</div>
+        </div>
+      </div>
+
+      <nav class="flex items-center gap-2">
+        <button class="btn" onclick="show('home')">Home</button>
+        <button class="btn" onclick="show('dashboard')">Dashboard</button>
+        <button class="btn" onclick="show('inventory')">Inventory</button>
+        <button class="btn" onclick="show('sales')">Sales</button>
+        <button class="btn" onclick="show('queue')">Queue</button>
+        <button class="btn" onclick="show('utang')">Utang</button>
+        <button class="btn" onclick="show('reports')">Reports</button>
+        <button class="btn" onclick="show('settings')">Settings</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto p-6 space-y-8">
+
+    <!-- HOME / DESCRIPTION -->
+    <section id="home" class="card">
+      <div class="flex items-start gap-6">
+        <div class="flex-1">
+          <h2 class="text-2xl font-bold">Implementation of a Digital Sari-Sari Store Management System in Barangay Quiot</h2>
+          <div class="small muted mt-1">For Accurate Sales Tracking and Timely Stock Replenishment — Demo for Precilla Sari-Sari Store</div>
+
+          <h3 class="mt-4 text-lg font-semibold">Description</h3>
+          <p class="small mt-2">
+            The Digital Sari-Sari Store Management System is a web app designed to help sari-sari store owners in Barangay Quiot manage daily sales, inventory,
+            and restocking operations. It replaces manual notebooks with digital recording, real-time inventory tracking, low-stock alerts, and sales analytics.
+          </p>
+
+          <div class="grid md:grid-cols-2 gap-4 mt-4">
+            <div>
+              <h4 class="font-semibold">Objectives</h4>
+              <ul class="list-disc ml-5 small mt-2">
+                <li>Improve sales tracking accuracy</li>
+                <li>Automate inventory updates and restock alerts</li>
+                <li>Provide simple reports for data-driven decisions</li>
+              </ul>
+            </div>
+            <div>
+              <h4 class="font-semibold">Pain points (we solve)</h4>
+              <ul class="list-disc ml-5 small mt-2">
+                <li>Manual sales records cause lost/miscounted transactions</li>
+                <li>No automated inventory updates — forgotten restocks</li>
+                <li>Lack of financial insights and product popularity data</li>
+                <li>Human error in manual calculations</li>
+              </ul>
+            </div>
+          </div>
+
+          <h3 class="mt-4 text-lg font-semibold">Proposed Features (High level)</h3>
+          <div class="grid md:grid-cols-2 gap-4 mt-2">
+            <div class="small">
+              <h4 class="font-medium">For Store Owners / Admins</h4>
+              <ul class="list-disc ml-5 mt-2">
+                <li>Secure login (demo) and admin dashboard</li>
+                <li>Add/edit/remove products with price & quantity</li>
+                <li>Record sales (auto-update inventory)</li>
+                <li>Smart restock predictions & low-stock notifications</li>
+                <li>Sales & profit reports (daily/weekly/monthly)</li>
+                <li>Product expiry / shelf-life tracker</li>
+                <li>Customer credit (utang) manager</li>
+              </ul>
+            </div>
+
+            <div class="small">
+              <h4 class="font-medium">For Staff (Optional)</h4>
+              <ul class="list-disc ml-5 mt-2">
+                <li>Limited access to record sales and view stock</li>
+                <li>Real-time stock visibility for quick service</li>
+                <li>Queue (first-come, first-served) interface</li>
+                <li>Quick search & filter to find items fast</li>
+              </ul>
+            </div>
+          </div>
+
+          <h4 class="mt-4 font-semibold">System Functions</h4>
+          <ul class="list-disc ml-5 small mt-2">
+            <li>Search & filter items by name, category or stock level</li>
+            <li>Automatic daily income/expense computation</li>
+            <li>Backup & restore data (JSON export/import)</li>
+            <li>Responsive, easy to use UI for small business owners</li>
+          </ul>
+
+        </div>
+
+        <!-- Quick action card -->
+        <aside class="w-80 card">
+          <h4 class="font-semibold">Quick actions (demo)</h4>
+          <div class="mt-3 space-y-2">
+            <button class="w-full bg-primary text-white py-2 rounded" onclick="show('dashboard')">Open Dashboard</button>
+            <button class="w-full border border-gray-200 py-2 rounded" onclick="show('inventory')">Manage Inventory</button>
+            <button class="w-full border border-gray-200 py-2 rounded" onclick="show('sales')">Record Sale</button>
+            <button class="w-full border border-gray-200 py-2 rounded" onclick="show('queue')">Open Queue</button>
+          </div>
+
+          <div class="mt-4 small muted">
+            <strong>Note:</strong> This demo uses your browser storage. Use Backup to export data.
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- DASHBOARD -->
+    <section id="dashboard" class="card hidden">
+      <div class="flex justify-between items-center">
+        <h2 class="text-xl font-bold">Dashboard</h2>
+        <div class="small muted">Live demo data (localStorage)</div>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-4 mt-4">
+        <div class="p-4 border rounded">
+          <div class="small muted">Today's Sales</div>
+          <div id="dashSales" class="text-2xl font-bold mt-2">₱0.00</div>
+        </div>
+        <div class="p-4 border rounded">
+          <div class="small muted">Customers Served</div>
+          <div id="dashCustomers" class="text-2xl font-bold mt-2">0</div>
+        </div>
+        <div class="p-4 border rounded">
+          <div class="small muted">Low Stock Items</div>
+          <div id="dashLow" class="text-2xl font-bold mt-2 text-red-600">0</div>
+        </div>
+      </div>
+
+      <div class="mt-6 grid md:grid-cols-2 gap-4">
+        <div class="card">
+          <h3 class="font-semibold">Top Selling Items (demo)</h3>
+          <ul id="topList" class="mt-3 small"></ul>
+        </div>
+        <div class="card">
+          <h3 class="font-semibold">Recent Sales</h3>
+          <ul id="recentSales" class="mt-3 small"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- INVENTORY -->
+    <section id="inventory" class="card hidden">
+      <div class="flex items-center justify-between">
+        <h2 class="text-xl font-bold">Inventory</h2>
+        <div class="small muted">Add and manage products</div>
+      </div>
+
+      <div class="mt-4 grid md:grid-cols-3 gap-4">
+        <div class="md:col-span-2">
+          <div class="p-4 border rounded">
+            <h3 class="font-semibold">Add / Edit Item</h3>
+            <div class="grid md:grid-cols-2 gap-3 mt-3">
+              <input id="itemCode" placeholder="Code (I001)" class="border p-2 rounded" />
+              <input id="itemName" placeholder="Item name (Coffee sachet)" class="border p-2 rounded" />
+              <input id="itemPrice" type="number" placeholder="Price (₱)" class="border p-2 rounded" />
+              <input id="itemQty" type="number" placeholder="Quantity" class="border p-2 rounded" />
+              <input id="itemAlert" type="number" placeholder="Low stock threshold" class="border p-2 rounded" />
+            </div>
+            <div class="flex gap-2 mt-3">
+              <button class="bg-primary text-white py-2 px-3 rounded" onclick="addOrUpdateItem()">Add / Update Item</button>
+              <button class="border py-2 px-3 rounded" onclick="seedSample()">Seed Sample Data</button>
+              <button class="border py-2 px-3 rounded" onclick="clearInventory()">Clear Inventory</button>
+            </div>
+          </div>
+
+          <div class="mt-4 p-4 border rounded">
+            <h3 class="font-semibold">All Items</h3>
+            <div class="overflow-x-auto mt-3">
+              <table class="w-full text-sm">
+                <thead class="text-left small muted">
+                  <tr><th>Code</th><th>Name</th><th>Price</th><th>Qty</th><th>Alert</th><th>Actions</th></tr>
+                </thead>
+                <tbody id="inventoryTable" class="small"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <aside>
+          <div class="p-4 border rounded">
+            <h3 class="font-semibold">Low Stock Alerts</h3>
+            <ul id="lowList" class="mt-3 small"></ul>
+            <div class="mt-3">
+              <button class="bg-primary text-white py-2 px-3 rounded" onclick="restockSuggested()">Restock Suggested</button>
+            </div>
+          </div>
+
+          <div class="p-4 border rounded mt-4">
+            <h3 class="font-semibold">Search</h3>
+            <input id="searchInv" placeholder="Search item name..." oninput="renderInventory()" class="w-full border p-2 rounded mt-2" />
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SALES -->
+    <section id="sales" class="card hidden">
+      <div class="flex items-center justify-between">
+        <h2 class="text-xl font-bold">Record Sale</h2>
+        <div class="small muted">Record cash & utang (credit) sales</div>
+      </div>
+
+      <div class="mt-4 grid md:grid-cols-3 gap-4">
+        <div class="md:col-span-2 p-4 border rounded">
+          <label class="small">Select Item</label>
+          <select id="saleItem" class="w-full border p-2 rounded mt-1"></select>
+
+          <div class="grid md:grid-cols-3 gap-3 mt-3">
+            <input id="saleQty" type="number" min="1" value="1" class="border p-2 rounded" />
+            <label class="flex items-center gap-2 small"><input type="checkbox" id="saleCredit" /> Credit (Utang)</label>
+            <input id="saleBuyer" placeholder="Buyer name (if credit)" class="border p-2 rounded" />
+          </div>
+
+          <div class="flex gap-2 mt-3">
+            <button class="bg-primary text-white py-2 px-3 rounded" onclick="recordSale()">Record Sale</button>
+            <button class="border py-2 px-3 rounded" onclick="clearSaleForm()">Reset</button>
+          </div>
+        </div>
+
+        <aside class="p-4 border rounded">
+          <h3 class="font-semibold">Recent Sales</h3>
+          <ul id="salesList" class="mt-3 small"></ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- QUEUE -->
+    <section id="queue" class="card hidden">
+      <div class="flex items-center justify-between">
+        <h2 class="text-xl font-bold">Queue (First-Come First-Serve)</h2>
+        <div class="small muted">Add customer and Serve Next</div>
+      </div>
+      <div class="mt-4 grid md:grid-cols-3 gap-4">
+        <div class="md:col-span-2 p-4 border rounded">
+          <div class="flex gap-2">
+            <input id="queueName" placeholder="Customer name or order #" class="border p-2 rounded flex-1" />
+            <button class="bg-primary text-white py-2 px-3 rounded" onclick="queueAdd()">Add</button>
+          </div>
+
+          <ul id="queueList" class="mt-4 small"></ul>
+
+          <div class="flex gap-2 mt-3">
+            <button class="bg-green-600 text-white py-2 px-3 rounded" onclick="serveNext()">Serve Next</button>
+            <button class="border py-2 px-3 rounded" onclick="clearQueue()">Clear Queue</button>
+          </div>
+        </div>
+
+        <aside class="p-4 border rounded">
+          <h3 class="font-semibold">Now Serving</h3>
+          <div id="nowServing" class="mt-3 text-center text-2xl font-bold">—</div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- UTANG / CREDITS -->
+    <section id="utang" class="card hidden">
+      <div class="flex items-center justify-between">
+        <h2 class="text-xl font-bold">Utang (Customer Credit)</h2>
+        <div class="small muted">Record and manage outstanding credits</div>
+      </div>
+
+      <div class="mt-4 grid md:grid-cols-3 gap-4">
+        <div class="md:col-span-2 p-4 border rounded">
+          <h3 class="font-semibold">Outstanding Credits</h3>
+          <ul id="utangList" class="mt-3 small"></ul>
+        </div>
+
+        <aside class="p-4 border rounded">
+          <h3 class="font-semibold">Quick Actions</h3>
+          <div class="mt-2 small">
+            <button class="bg-primary text-white py-2 px-3 rounded" onclick="markAllPaid()">Mark all as paid</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- REPORTS -->
+    <section id="reports" class="card hidden">
+      <div class="flex items-center justify-between">
+        <h2 class="text-xl font-bold">Reports</h2>
+        <div class="small muted">Export data or backup</div>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-4 mt-4">
+        <div class="p-4 border rounded">
+          <h3 class="font-semibold">Export</h3>
+          <div class="mt-2 small">Download CSV files for accounting or submission.</div>
+          <div class="mt-3 space-y-2">
+            <button class="bg-primary text-white py-2 px-3 rounded w-full" onclick="exportCSV('sales')">Export Sales CSV</button>
+            <button class="border py-2 px-3 rounded w-full" onclick="exportCSV('inventory')">Export Inventory CSV</button>
+          </div>
+        </div>
+
+        <div class="p-4 border rounded">
+          <h3 class="font-semibold">Backup / Restore</h3>
+          <div class="mt-2 small">Create a JSON backup of all demo data or restore from a backup.</div>
+          <div class="mt-3 space-y-2">
+            <button class="bg-primary text-white py-2 px-3 rounded w-full" onclick="downloadBackup()">Download Backup (JSON)</button>
+            <textarea id="restoreInput" placeholder="Paste backup JSON here to restore" class="w-full border p-2 rounded h-28"></textarea>
+            <button class="border py-2 px-3 rounded w-full" onclick="restoreBackup()">Restore Backup</button>
+          </div>
+        </div>
+
+        <div class="p-4 border rounded">
+          <h3 class="font-semibold">Quick Summary</h3>
+          <div class="mt-2 small"><strong>Total sales (demo):</strong> <span id="quickTotal">₱0.00</span></div>
+          <div class="mt-2 small"><strong>Total sales records:</strong> <span id="quickCount">0</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section id="settings" class="card hidden">
+      <div class="flex items-center justify-between">
+        <h2 class="text-xl font-bold">Settings & Info</h2>
+        <div class="small muted">Customize demo store info</div>
+      </div>
+
+      <div class="mt-4 grid md:grid-cols-2 gap-4">
+        <div class="p-4 border rounded">
+          <h3 class="font-semibold">Store Info</h3>
+          <input id="storeName" placeholder="Store name" class="border p-2 rounded w-full mt-2" />
+          <input id="storeLocation" placeholder="Location" class="border p-2 rounded w-full mt-2" />
+          <input id="storeContact" placeholder="Contact number" class="border p-2 rounded w-full mt-2" />
+          <div class="flex gap-2 mt-3">
+            <button class="bg-primary text-white py-2 px-3 rounded" onclick="saveStoreInfo()">Save</button>
+          </div>
+        </div>
+
+        <div class="p-4 border rounded">
+          <h3 class="font-semibold">System Notes</h3>
+          <div class="small mt-2 muted">
+            This demo runs locally in your browser. To make this live for multiple users, integrate with a backend (e.g., Firebase). I can help wire-up Firebase next.
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- SCRIPT: demo logic -->
+  <script>
+    /* ---------- Utilities & data model (localStorage) ---------- */
+    const LS_KEYS = {
+      inventory: 'pss_inventory',
+      sales: 'pss_sales',
+      queue: 'pss_queue',
+      utang: 'pss_utang',
+      store: 'pss_store'
+    };
+
+    function load(key) {
+      return JSON.parse(localStorage.getItem(key) || '[]');
+    }
+    function save(key, v) {
+      localStorage.setItem(key, JSON.stringify(v));
+    }
+
+    // seed default store info
+    if (!localStorage.getItem(LS_KEYS.store)) {
+      save(LS_KEYS.store, { name: 'Precilla Sari-Sari Store', location: 'Sitio Nangka Ville, Barangay Quiot', contact: '0999-123-4567' });
+    }
+
+    /* ---------- Inventory functions ---------- */
+    function seedSample() {
+      const sample = [
+        { code:'I001', name:'Coffee sachet', price:8, qty:40, alert:5, sold:120 },
+        { code:'I002', name:'Instant noodles', price:15, qty:18, alert:4, sold:90 },
+        { code:'I003', name:'Ice cream cup', price:35, qty:3, alert:5, sold:60 },
+        { code:'I004', name:'Milk (small)', price:22, qty:3, alert:5, sold:30 }
+      ];
+      save(LS_KEYS.inventory, sample);
+      renderInventory(); renderDashboard(); renderSaleOptions();
+      alert('Sample items added');
+    }
+
+    function addOrUpdateItem() {
+      const code = document.getElementById('itemCode').value.trim();
+      const name = document.getElementById('itemName').value.trim();
+      const price = parseFloat(document.getElementById('itemPrice').value) || 0;
+      const qty = parseInt(document.getElementById('itemQty').value) || 0;
+      const alertThr = parseInt(document.getElementById('itemAlert').value) || 3;
+
+      if (!code || !name) return alert('Provide item code and name');
+
+      const inv = load(LS_KEYS.inventory);
+      const idx = inv.findIndex(i => i.code === code);
+      if (idx >= 0) {
+        inv[idx] = { ...inv[idx], name, price, qty, alert: alertThr };
+      } else {
+        inv.unshift({ code, name, price, qty, alert: alertThr, sold:0 });
+      }
+      save(LS_KEYS.inventory, inv);
+      clearInventoryForm();
+      renderInventory(); renderDashboard(); renderSaleOptions();
+    }
+
+    function clearInventoryForm() {
+      ['itemCode','itemName','itemPrice','itemQty','itemAlert'].forEach(id=>document.getElementById(id).value='');
+    }
+
+    function clearInventory() {
+      if (!confirm('Clear all inventory?')) return;
+      save(LS_KEYS.inventory, []);
+      renderInventory(); renderDashboard(); renderSaleOptions();
+    }
+
+    function renderInventory() {
+      const inv = load(LS_KEYS.inventory);
+      const search = (document.getElementById('searchInv')?.value || '').toLowerCase();
+      const tbody = document.getElementById('inventoryTable');
+      tbody.innerHTML = '';
+      const filtered = inv.filter(it => it.name.toLowerCase().includes(search) || it.code.toLowerCase().includes(search));
+      filtered.forEach(it => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td class="py-2">${it.code}</td>
+                        <td>${it.name}</td>
+                        <td>₱${it.price.toFixed(2)}</td>
+                        <td>${it.qty}</td>
+                        <td>${it.alert}</td>
+                        <td><button class="text-blue-600" onclick="restock('${it.code}')">Restock</button> <button class="text-red-600" onclick="deleteItem('${it.code}')">Delete</button></td>`;
+        tbody.appendChild(tr);
+      });
+
+      // low stock list
+      const lowListEl = document.getElementById('lowList');
+      lowListEl.innerHTML = '';
+      const low = inv.filter(i => i.qty <= (i.alert || 3));
+      if (low.length === 0) lowListEl.innerHTML = '<div class="small muted">No low stock items</div>';
+      low.forEach(i => {
+        const li = document.createElement('li');
+        li.innerHTML = `<div>${i.name} — <strong>${i.qty}</strong> left 
+          <button class="ml-2 text-sm text-green-600" onclick="restock('${i.code}')">Restock</button></div>`;
+        lowListEl.appendChild(li);
+      });
+    }
+
+    function deleteItem(code) {
+      if (!confirm('Delete item?')) return;
+      const inv = load(LS_KEYS.inventory).filter(i => i.code !== code);
+      save(LS_KEYS.inventory, inv);
+      renderInventory(); renderDashboard(); renderSaleOptions();
+    }
+
+    function restock(code) {
+      const qty = parseInt(prompt('Quantity to add:', '5')) || 0;
+      if (!qty) return;
+      const inv = load(LS_KEYS.inventory);
+      const idx = inv.findIndex(i => i.code === code);
+      if (idx >= 0) { inv[idx].qty += qty; save(LS_KEYS.inventory, inv); renderInventory(); renderDashboard(); renderSaleOptions(); }
+    }
+
+    function restockSuggested() {
+      const inv = load(LS_KEYS.inventory);
+      const low = inv.filter(i => i.qty <= (i.alert || 3));
+      if (!low.length) return alert('No suggested restocks');
+      low.forEach(i => i.qty += (i.alert * 2 || 6));
+      save(LS_KEYS.inventory, inv);
+      renderInventory(); renderDashboard(); renderSaleOptions();
+      alert('Suggested items restocked (demo)');
+    }
+
+    /* ---------- Sales ---------- */
+    function renderSaleOptions() {
+      const s = document.getElementById('saleItem');
+      s.innerHTML = '';
+      const inv = load(LS_KEYS.inventory);
+      inv.forEach(i => {
+        const opt = document.createElement('option');
+        opt.value = i.code; opt.textContent = `${i.name} — ₱${i.price} (${i.qty} left)`;
+        s.appendChild(opt);
+      });
+    }
+
+    function recordSale() {
+      const code = document.getElementById('saleItem').value;
+      const qty = parseInt(document.getElementById('saleQty').value) || 1;
+      const credit = document.getElementById('saleCredit').checked;
+      const buyer = document.getElementById('saleBuyer').value.trim();
+
+      const inv = load(LS_KEYS.inventory);
+      const idx = inv.findIndex(i => i.code === code);
+      if (idx === -1) return alert('Select an item');
+      if (inv[idx].qty < qty) return alert('Insufficient stock');
+
+      const price = inv[idx].price;
+      inv[idx].qty -= qty;
+      inv[idx].sold = (inv[idx].sold || 0) + qty;
+      save(LS_KEYS.inventory, inv);
+
+      const sales = load(LS_KEYS.sales);
+      const total = price * qty;
+      const saleRecord = { id: Date.now(), code, item: inv[idx].name, qty, total, credit, buyer, time: new Date().toLocaleString() };
+      sales.unshift(saleRecord);
+      save(LS_KEYS.sales, sales);
+
+      if (credit) {
+        const ut = load(LS_KEYS.utang);
+        ut.unshift({ id: saleRecord.id, buyer: buyer || 'Unknown', total, item: inv[idx].name, time: saleRecord.time });
+        save(LS_KEYS.utang, ut);
+      }
+
+      // update dashboard
+      renderInventory(); renderSalesList(); renderDashboard(); renderSaleOptions();
+      alert('Sale recorded (demo)');
+      clearSaleForm();
+    }
+
+    function clearSaleForm() {
+      document.getElementById('saleQty').value = 1;
+      document.getElementById('saleCredit').checked = false;
+      document.getElementById('saleBuyer').value = '';
+    }
+
+    function renderSalesList() {
+      const sales = load(LS_KEYS.sales);
+      const el = document.getElementById('salesList');
+      el.innerHTML = '';
+      sales.slice(0,8).forEach(s => {
+        const li = document.createElement('li');
+        li.textContent = `${s.item} × ${s.qty} — ₱${s.total.toFixed(2)} ${s.credit ? `(Utang: ${s.buyer})` : ''}`;
+        el.appendChild(li);
+      });
+
+      // recent sales card
+      const recentEl = document.getElementById('recentSales'); if (recentEl) { recentEl.innerHTML = ''; sales.slice(0,6).forEach(s=>{ const li=document.createElement('li'); li.textContent = `${s.item} × ${s.qty} — ₱${s.total.toFixed(2)} (${s.time})`; recentEl.appendChild(li); }) }
+    }
+
+    /* ---------- QUEUE ---------- */
+    function queueAdd() {
+      const name = document.getElementById('queueName').value.trim();
+      if (!name) return alert('Enter name');
+      const queue = load(LS_KEYS.queue);
+      queue.push({ id: Date.now(), name, time: new Date().toLocaleTimeString() });
+      save(LS_KEYS.queue, queue);
+      document.getElementById('queueName').value = '';
+      renderQueue();
+    }
+    function renderQueue() {
+      const q = load(LS_KEYS.queue);
+      const el = document.getElementById('queueList');
+      el.innerHTML = '';
+      q.forEach((c, idx) => {
+        const li = document.createElement('li');
+        li.className = 'py-2';
+        li.innerHTML = `<div class="flex justify-between items-center"><div>${idx+1}. ${c.name} <span class="small muted">(${c.time})</span></div><div><button class="text-red-600" onclick="queueRemove(${idx})">Remove</button></div></div>`;
+        el.appendChild(li);
+      });
+      document.getElementById('nowServing').innerText = q[0]?.name || '—';
+    }
+    function serveNext() {
+      const q = load(LS_KEYS.queue);
+      if (!q.length) return alert('Queue is empty');
+      q.shift();
+      save(LS_KEYS.queue, q);
+      renderQueue();
+    }
+    function queueRemove(idx) {
+      const q = load(LS_KEYS.queue); q.splice(idx,1); save(LS_KEYS.queue,q); renderQueue();
+    }
+    function clearQueue() { if (!confirm('Clear queue?')) return; save(LS_KEYS.queue, []); renderQueue(); }
+
+    /* ---------- UTANG ---------- */
+    function renderUtang() {
+      const ut = load(LS_KEYS.utang);
+      const el = document.getElementById('utangList'); el.innerHTML = '';
+      if (!ut.length) { el.innerHTML = '<div class="small muted">No outstanding credits</div>'; return; }
+      ut.forEach((u, i) => {
+        const li = document.createElement('li');
+        li.innerHTML = `<div class="flex justify-between items-center"><div>${u.buyer} — ₱${u.total.toFixed(2)} <span class="small muted">(${u.item})</span></div>
+                        <div><button class="text-green-600 mr-2" onclick="markPaid(${u.id})">Mark Paid</button><button class="text-red-600" onclick="removeUtang(${u.id})">Remove</button></div></div>`;
+        el.appendChild(li);
+      });
+    }
+    function markPaid(id) {
+      let ut = load(LS_KEYS.utang);
+      ut = ut.filter(u => u.id !== id);
+      save(LS_KEYS.utang, ut);
+      renderUtang();
+      alert('Marked paid (demo)');
+    }
+    function removeUtang(id){
+      if(!confirm('Remove record?')) return;
+      let ut = load(LS_KEYS.utang); ut = ut.filter(u=>u.id!==id); save(LS_KEYS.utang, ut); renderUtang();
+    }
+    function markAllPaid(){ if(!confirm('Mark all as paid?')) return; save(LS_KEYS.utang,[]); renderUtang(); }
+
+    /* ---------- DASHBOARD ---------- */
+    function renderDashboard() {
+      const sales = load(LS_KEYS.sales);
+      const total = sales.reduce((s,x)=>s + (parseFloat(x.total)||0),0);
+      document.getElementById('dashSales').innerText = `₱ ${total.toFixed(2)}`;
+      document.getElementById('quickTotal').innerText = `₱ ${total.toFixed(2)}`;
+      document.getElementById('quickCount').innerText = sales.length;
+
+      const queue = load(LS_KEYS.queue);
+      document.getElementById('dashCustomers').innerText = queue.length;
+
+      const inv = load(LS_KEYS.inventory);
+      const lowCount = inv.filter(i => i.qty <= (i.alert || 3)).length;
+      document.getElementById('dashLow').innerText = lowCount;
+
+      // top selling
+      const topListEl = document.getElementById('topList'); topListEl.innerHTML=''; 
+      const tops = [...inv].sort((a,b)=> (b.sold||0) - (a.sold||0)).slice(0,5);
+      tops.forEach(t=> { const li=document.createElement('li'); li.textContent = `${t.name} — sold ${t.sold||0}`; topListEl.appendChild(li); });
+
+      renderSalesList();
+    }
+
+    /* ---------- REPORTS / BACKUP ---------- */
+    function exportCSV(type) {
+      if (type === 'sales') {
+        const rows = load(LS_KEYS.sales);
+        if (!rows.length) return alert('No sales to export');
+        const csv = toCSV(rows);
+        downloadFile(csv, 'sales-report.csv', 'text/csv');
+      } else if (type === 'inventory') {
+        const rows = load(LS_KEYS.inventory);
+        if (!rows.length) return alert('No inventory to export');
+        const csv = toCSV(rows);
+        downloadFile(csv, 'inventory-report.csv', 'text/csv');
+      }
+    }
+
+    function toCSV(arr) {
+      const keys = Object.keys(arr[0]||{});
+      const lines = [keys.join(',')];
+      arr.forEach(r => lines.push(keys.map(k=> `"${String(r[k]||'').replace(/"/g,'""')}"`).join(',')));
+      return lines.join('\n');
+    }
+    function downloadFile(content, filename, type='text/plain') {
+      const blob = new Blob([content], {type});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = filename; a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function downloadBackup() {
+      const payload = {
+        inventory: load(LS_KEYS.inventory),
+        sales: load(LS_KEYS.sales),
+        queue: load(LS_KEYS.queue),
+        utang: load(LS_KEYS.utang),
+        store: JSON.parse(localStorage.getItem(LS_KEYS.store) || '{}'),
+        created: new Date().toISOString()
+      };
+      downloadFile(JSON.stringify(payload, null, 2), 'precilla-backup.json', 'application/json');
+    }
+
+    function restoreBackup() {
+      const raw = document.getElementById('restoreInput').value.trim();
+      if (!raw) return alert('Paste backup JSON first');
+      try {
+        const obj = JSON.parse(raw);
+        if (obj.inventory) save(LS_KEYS.inventory, obj.inventory);
+        if (obj.sales) save(LS_KEYS.sales, obj.sales);
+        if (obj.queue) save(LS_KEYS.queue, obj.queue);
+        if (obj.utang) save(LS_KEYS.utang, obj.utang);
+        if (obj.store) localStorage.setItem(LS_KEYS.store, JSON.stringify(obj.store));
+        alert('Backup restored (demo)');
+        renderAll();
+      } catch (e) {
+        alert('Invalid JSON');
+      }
+    }
+
+    /* ---------- SETTINGS ---------- */
+    function saveStoreInfo(){
+      const name = document.getElementById('storeName').value.trim();
+      const loc = document.getElementById('storeLocation').value.trim();
+      const contact = document.getElementById('storeContact').value.trim();
+      const current = JSON.parse(localStorage.getItem(LS_KEYS.store) || '{}');
+      const updated = { ...current, name: name || current.name, location: loc || current.location, contact: contact || current.contact };
+      localStorage.setItem(LS_KEYS.store, JSON.stringify(updated));
+      alert('Store info saved (demo)');
+    }
+
+    /* ---------- init & helpers ---------- */
+    function renderAll() {
+      renderInventory(); renderSaleOptions(); renderSalesList(); renderQueue(); renderUtang(); renderDashboard();
+      // show saved store info
+      const s = JSON.parse(localStorage.getItem(LS_KEYS.store) || '{}');
+      if (s) {
+        document.getElementById('storeName').value = s.name || '';
+        document.getElementById('storeLocation').value = s.location || '';
+        document.getElementById('storeContact').value = s.contact || '';
+      }
+    }
+
+    function show(section) {
+      document.querySelectorAll('main > section, main > div.card').forEach(el => {}); // noop
+      // hide all the big sections
+      document.querySelectorAll('main section').forEach(s => s.classList.add('hidden'));
+      const el = document.getElementById(section);
+      if (el) el.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // login / simple auth for demo
+    function demoLogin() {
+      document.getElementById('queue').classList.add('hidden'); // nothing
+    }
+
+    // on page load
+    (function init(){
+      // seed empty arrays if not present
+      if (!localStorage.getItem(LS_KEYS.inventory)) save(LS_KEYS.inventory, []);
+      if (!localStorage.getItem(LS_KEYS.sales)) save(LS_KEYS.sales, []);
+      if (!localStorage.getItem(LS_KEYS.queue)) save(LS_KEYS.queue, []);
+      if (!localStorage.getItem(LS_KEYS.utang)) save(LS_KEYS.utang, []);
+      renderAll();
+      show('home');
+    })();
+  </script>
+
+</body>
+</html>
